@@ -1,0 +1,20 @@
+بناء APK عبر GitHub Actions (الطريقة الأسهل دون تثبيت Android Studio محلياً)
+
+1) أنشئ مستودعاً خاصاً جديداً على GitHub.
+2) ارفع جميع محتويات مجلد GoldSignalAI_v2 إلى جذر المستودع (بما فيها مجلد .github).
+3) افتح تبويب Actions في المستودع وفعّل Actions إذا طلب GitHub ذلك.
+4) اختر Build Android APK ثم Run workflow.
+5) انتظر انتهاء الاختبارات وبناء Android.
+6) تأكد من نجاح الاختبارات وبناء Android في ملخص التشغيل.
+7) من صفحة التشغيل الناجح، نزّل Artifact باسم GoldSignalAI-debug-apk.
+8) فك الضغط على الهاتف أو الكمبيوتر ثم انقل app-debug.apk إلى هاتف Android وثبّته.
+
+ملاحظات مهمة:
+- مدة الاحتفاظ بملف APK في GitHub Actions هي 14 يوماً؛ نزّله قبل انتهاء المدة.
+- هذا Debug APK للاختبار، وليس نسخة Release موقعة للنشر على Google Play.
+- لا ترفع .env أو مفاتيح OpenAI/Twelve Data إلى GitHub.
+- التطبيق لن يعطي توصيات BUY/SELL فعلية حتى تنشر خادم التحليل وتضيف مفاتيح مزودي البيانات والذكاء الاصطناعي على الخادم فقط.
+- يلزم HTTPS لخادم التحليل عند استخدام التطبيق على الهاتف.
+
+البناء اليدوي:
+افتح مجلد android في Android Studio، ثم Build > Build Bundle(s) / APK(s) > Build APK(s).
