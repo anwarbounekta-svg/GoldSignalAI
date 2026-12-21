@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220"><meta name="description" content="مساعد ذكي لتحليل الذهب XAU/USD">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="style.css">
+<title>نبض الذهب AI</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="brand-icon">Au</div><div><strong>نبض الذهب AI</strong><small>مساعد تحليل XAU/USD</small></div></div><div id="apiStatus" class="status status-warn">غير متصل</div></header>
+<main>
+  <section class="card quote-card">
+    <div class="line"><span class="muted">سعر الذهب الفوري · دولار / أونصة</span><span id="quoteTime" class="tiny muted">—</span></div>
+    <div class="quote" id="spotPrice">—</div>
+    <div class="line"><span id="quoteChange" class="muted">لا توجد بيانات</span><span id="marketFreshness" class="tag">—</span></div>
+    <div class="source" id="quoteSource">المصدر: Gold API</div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><h2>توصية الذكاء الاصطناعي</h2><span class="tiny muted" id="engineMode">—</span></div>
+    <div id="signalBox" class="signal signal-wait"><div><small>القرار الحالي</small><strong id="signalLabel">انتظار البيانات</strong></div><div class="confidence"><b id="confidence">—</b><small>قوة توافق الإشارات</small></div></div>
+    <p id="signalReason" class="body-text">يتم تحميل بيانات السوق والأخبار.</p>
+    <div class="levels">
+      <div><small>الدخول التقريبي</small><b id="entry">—</b></div>
+      <div><small>وقف الخسارة</small><b id="stop">—</b></div>
+      <div><small>الهدف الأول</small><b id="target1">—</b></div>
+      <div><small>الهدف الثاني</small><b id="target2">—</b></div>
+    </div>
+    <div id="caution" class="caution">لا تدخل صفقة اعتماداً على هذا التطبيق وحده.</div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><h2>التحليل الفني</h2><select id="interval"><option value="15min">15 دقيقة</option><option value="1h" selected>ساعة</option><option value="4h">4 ساعات</option><option value="1day">يومي</option></select></div>
+    <div class="chart-wrap"><canvas id="priceChart" width="900" height="300" aria-label="رسم بياني لسعر الذهب"></canvas></div>
+    <div class="indicators">
+      <div><small>RSI 14</small><b id="rsi">—</b></div><div><small>EMA 20</small><b id="ema20">—</b></div><div><small>EMA 50</small><b id="ema50">—</b></div><div><small>MACD</small><b id="macd">—</b></div><div><small>ATR 14</small><b id="atr">—</b></div><div><small>الاتجاه الفني</small><b id="trend">—</b></div>
+    </div>
+    <p id="technicalSummary" class="body-text muted">لا تتوفر شموع كافية للتحليل بعد.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><h2>الأخبار الاقتصادية</h2><button class="ghost" id="refreshNews">تحديث</button></div>
+    <div id="newsList" class="news-list"><p class="muted">جارٍ جلب الأخبار…</p></div>
+    <p class="tiny muted">الأخبار من مصادر عامة عبر GDELT. تُعرض العناوين وتواريخ النشر، ولا تمثل تغطية كاملة لكل الأخبار العالمية.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><h2>إعدادات الخادم</h2><span class="tiny muted">مرة واحدة</span></div>
+    <label for="apiBase">عنوان خادم التحليل الآمن</label><input id="apiBase" type="url" placeholder="https://your-server.example">
+    <label for="appToken">رمز دخول التطبيق (إن فعّلت الحماية على الخادم)</label><input id="appToken" type="password" autocomplete="off" placeholder="رمز التطبيق">
+    <button id="saveSettings" class="primary">حفظ عنوان الخادم</button>
+    <div id="setupStatus" class="tiny muted">مفاتيح البيانات والذكاء الاصطناعي تحفظ في الخادم فقط، وليس في الهاتف.</div>
+  </section>
+  <div class="disclaimer">تنبيه مخاطر: لا توجد توصية مضمونة. قد تتأخر الأسعار، وقد تخطئ نماذج الذكاء الاصطناعي في تفسير الأخبار. اختبر النتائج على حساب تجريبي، وتحقق من السعر لدى وسيطك قبل أي صفقة.</div>
+</main>
+<footer>نبض الذهب AI · نسخة تجريبية قيد التحقق · ليس نصيحة استثمارية</footer>
+<script src="app.js"></script>
+</body></html>
